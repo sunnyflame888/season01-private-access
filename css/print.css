@@ -1,0 +1,177 @@
+/* ============================================================
+   Season 01 Private Access — Print Styles
+   Ctrl+P → PDF export logic
+   ============================================================ */
+
+@media print {
+  /* Hide navigation and interactive elements */
+  .nav,
+  .back-top,
+  .cover__bg-lines {
+    display: none !important;
+  }
+
+  /* Reset body */
+  body {
+    background: white !important;
+    color: #1a1a1a !important;
+    font-size: 10pt !important;
+    line-height: 1.6 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Each deck section = one printed page */
+  .deck,
+  .cover,
+  .closing {
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    min-height: auto !important;
+    padding: 24pt 32pt !important;
+    display: block !important;
+  }
+
+  /* Last section: no page break after */
+  .deck:last-child,
+  .closing {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Dark sections: preserve background for print */
+  .deck--dark {
+    background: #0a0a0a !important;
+    color: #f5f0eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .deck__number { color: #9a948e !important; }
+  .deck--dark .deck__title-en { color: #f5f0eb !important; }
+  .deck--dark .deck__title-cn { color: #9a948e !important; }
+  .deck--dark .deck__subtitle { color: #9a948e !important; }
+  .deck--dark .card { background: rgba(255,255,255,0.06) !important; border-color: #3a3a3a !important; }
+  .deck--dark .card__title { color: #f5f0eb !important; }
+  .deck--dark .card__text { color: #9a948e !important; }
+  .deck--dark .card__number { color: #8b7355 !important; }
+  .deck--dark .tier-card { background: rgba(255,255,255,0.04) !important; border-color: #3a3a3a !important; }
+  .deck--dark .tier-card__name { color: #f5f0eb !important; }
+  .deck--dark .tier-card__quota { color: #8b7355 !important; }
+  .deck--dark .decision-card { background: rgba(255,255,255,0.04) !important; border-color: #3a3a3a !important; }
+  .deck--dark .do-item::before { color: #5e6e5a !important; }
+  .deck--dark .dont-item::before { color: #8a4a4a !important; }
+
+  /* Alt background sections */
+  .deck--alt {
+    background: #f5f0eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Cover */
+  .cover {
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Closing */
+  .closing {
+    background: #0a0a0a !important;
+    color: #f5f0eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .closing__title-en { color: #f5f0eb !important; }
+  .closing__title-cn { color: #9a948e !important; }
+  .closing__quote { color: #a69474 !important; }
+
+  /* Cards: avoid breaking inside */
+  .card,
+  .tier-card,
+  .product-card,
+  .kpi-card,
+  .decision-card,
+  .reward-extra,
+  .pyramid__level,
+  .flow-step {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Grids: avoid breaking between items */
+  .card-grid,
+  .tier-cards,
+  .product-grid,
+  .timeline,
+  .kpi-grid,
+  .decision-grid,
+  .channel-grid,
+  .arch__modules,
+  .loop__steps,
+  .reward-extras,
+  .pyramid,
+  .compliance {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Tables */
+  .reward-table {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    font-size: 9pt !important;
+  }
+  .reward-table th,
+  .reward-table td {
+    padding: 4pt 6pt !important;
+  }
+
+  /* Flow charts */
+  .flow {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Wireframe */
+  .wireframe {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Typography adjustments for print */
+  .deck__title-en { font-size: 20pt !important; }
+  .deck__title-cn { font-size: 11pt !important; }
+  .cover__title-en { font-size: 26pt !important; }
+  .cover__title-cn { font-size: 14pt !important; }
+  .cover__core { font-size: 11pt !important; }
+
+  /* Preserve accent colors */
+  .deck__core-sentence,
+  .cover__core { color: #4a5548 !important; }
+  .card__number,
+  .tier-card__quota { color: #8b7355 !important; }
+  .deck__quote { border-left-color: #4a5548 !important; color: #6b6560 !important; }
+
+  /* Links: show URL in print (optional, commented out) */
+  /* a[href]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #999; } */
+
+  /* Page margins */
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  /* Remove shadows and effects */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure no watermark text */
+  /* This is a safeguard — no watermark elements should exist in HTML */
+}

@@ -1,0 +1,345 @@
+/* ============================================================
+   Season 01 Private Access — Print Styles v2
+   Ctrl+P → PDF export for A4
+   ============================================================ */
+
+@media print {
+
+  /* ----------------------------------------------------------
+     1. Hide non-printing elements
+     ---------------------------------------------------------- */
+  .nav,
+  .back-top,
+  .cover__bg-lines {
+    display: none !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     2. Page setup — A4 with specified margins
+     ---------------------------------------------------------- */
+  @page {
+    size: A4;
+    margin: 16mm 18mm;
+  }
+
+
+  /* ----------------------------------------------------------
+     3. Base body reset
+     ---------------------------------------------------------- */
+  body {
+    background: white !important;
+    color: #1a1a1a !important;
+    font-size: 10pt !important;
+    line-height: 1.6 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     4. Section-level page breaks
+     Each .deck, .cover, .closing = one printed page
+     ---------------------------------------------------------- */
+  .deck,
+  .cover,
+  .closing {
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    min-height: auto !important;
+    padding: 24pt 32pt !important;
+    display: block !important;
+  }
+
+  /* Last section: no trailing blank page */
+  .deck:last-child,
+  .closing {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     5. Dark sections — preserve backgrounds & overrides
+     ---------------------------------------------------------- */
+  .deck--dark {
+    background: #0a0a0a !important;
+    color: #f5f0eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .deck--dark .deck__number { color: #9a948e !important; }
+  .deck--dark .deck__title-en { color: #f5f0eb !important; }
+  .deck--dark .deck__title-cn { color: #9a948e !important; }
+  .deck--dark .deck__subtitle { color: #9a948e !important; }
+
+  .deck--dark .card {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .card__title { color: #f5f0eb !important; }
+  .deck--dark .card__text { color: #9a948e !important; }
+  .deck--dark .card__number { color: #8b7355 !important; }
+
+  .deck--dark .tier-card {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .tier-card__name { color: #f5f0eb !important; }
+  .deck--dark .tier-card__quota { color: #8b7355 !important; }
+
+  .deck--dark .product-card {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .product-card__title { color: #f5f0eb !important; }
+  .deck--dark .product-card__text { color: #9a948e !important; }
+
+  .deck--dark .kpi-card {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .kpi-card__value { color: #f5f0eb !important; }
+  .deck--dark .kpi-card__label { color: #9a948e !important; }
+
+  .deck--dark .decision-card {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .decision-card__title { color: #f5f0eb !important; }
+
+  .deck--dark .do-item::before { color: #5e6e5a !important; }
+  .deck--dark .dont-item::before { color: #8a4a4a !important; }
+
+  .deck--dark .pyramid__level {
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .pyramid__level-label { color: #f5f0eb !important; }
+  .deck--dark .pyramid__level-text { color: #9a948e !important; }
+
+  .deck--dark .flow-step {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .flow-step__title { color: #f5f0eb !important; }
+  .deck--dark .flow-step__text { color: #9a948e !important; }
+
+  .deck--dark .reward-extra {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .deck--dark .reward-table {
+    border-color: #3a3a3a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .reward-table th {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f5f0eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .deck--dark .reward-table td {
+    color: #9a948e !important;
+    border-color: #3a3a3a !important;
+  }
+
+  .deck--dark .deck__core-sentence { color: #a69474 !important; }
+  .deck--dark .deck__quote {
+    border-left-color: #4a5548 !important;
+    color: #9a948e !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     5b. Closing — same dark treatment
+     ---------------------------------------------------------- */
+  .closing {
+    background: #0a0a0a !important;
+    color: #f5f0eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .closing__title-en { color: #f5f0eb !important; }
+  .closing__title-cn { color: #9a948e !important; }
+  .closing__quote { color: #a69474 !important; }
+
+
+  /* ----------------------------------------------------------
+     5c. Alt background sections
+     ---------------------------------------------------------- */
+  .deck--alt {
+    background: #f5f0eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     5d. Cover
+     ---------------------------------------------------------- */
+  .cover {
+    background: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     6. Card & component break prevention
+     ---------------------------------------------------------- */
+  .card,
+  .tier-card,
+  .product-card,
+  .kpi-card,
+  .decision-card,
+  .reward-extra,
+  .pyramid__level,
+  .flow-step {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     7. Grid / layout break prevention
+     ---------------------------------------------------------- */
+  .card-grid,
+  .tier-cards,
+  .product-grid,
+  .timeline,
+  .kpi-grid,
+  .decision-grid,
+  .channel-grid,
+  .arch__modules,
+  .loop__steps,
+  .reward-extras,
+  .pyramid,
+  .compliance,
+  .flow,
+  .wireframe {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     8. Tables — no overflow, compact sizing
+     ---------------------------------------------------------- */
+  .reward-table {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    font-size: 9pt !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    overflow: hidden !important;
+  }
+
+  .reward-table th,
+  .reward-table td {
+    padding: 4pt 6pt !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    word-wrap: break-word !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     9. Typography — scaled for print
+     ---------------------------------------------------------- */
+  .cover__title-en { font-size: 24pt !important; line-height: 1.2 !important; }
+  .cover__title-cn { font-size: 13pt !important; line-height: 1.4 !important; }
+  .cover__core { font-size: 11pt !important; }
+
+  .deck__title-en { font-size: 18pt !important; line-height: 1.25 !important; }
+  .deck__title-cn { font-size: 11pt !important; line-height: 1.4 !important; }
+  .deck__subtitle { font-size: 10pt !important; }
+  .deck__core-sentence { font-size: 10pt !important; }
+
+  .card__title { font-size: 10pt !important; }
+  .card__text { font-size: 9pt !important; }
+  .card__number { font-size: 10pt !important; }
+
+  .tier-card__name { font-size: 10pt !important; }
+  .tier-card__quota { font-size: 10pt !important; }
+  .tier-card__text { font-size: 9pt !important; }
+
+  .product-card__title { font-size: 10pt !important; }
+  .product-card__text { font-size: 9pt !important; }
+
+  .kpi-card__value { font-size: 14pt !important; }
+  .kpi-card__label { font-size: 9pt !important; }
+
+  .decision-card__title { font-size: 10pt !important; }
+
+  .pyramid__level-label { font-size: 10pt !important; }
+  .pyramid__level-text { font-size: 9pt !important; }
+
+  .flow-step__title { font-size: 10pt !important; }
+  .flow-step__text { font-size: 9pt !important; }
+
+  /* Preserve accent colors */
+  .deck__core-sentence,
+  .cover__core { color: #4a5548 !important; }
+  .card__number,
+  .tier-card__quota { color: #8b7355 !important; }
+  .deck__quote {
+    border-left-color: #4a5548 !important;
+    color: #6b6560 !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     10. Remove shadows & decorative effects
+     ---------------------------------------------------------- */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     11. Chinese text rendering
+     ---------------------------------------------------------- */
+  body,
+  [lang="zh-CN"],
+  [lang="zh"],
+  .cn {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+                 "Source Han Sans SC", "Hiragino Sans GB", sans-serif !important;
+  }
+
+
+  /* ----------------------------------------------------------
+     12. No watermark text — safeguard
+     ---------------------------------------------------------- */
+  .watermark,
+  [class*="watermark"],
+  [id*="watermark"] {
+    display: none !important;
+  }
+
+}

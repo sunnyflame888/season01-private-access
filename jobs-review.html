@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs Review — Season 01 Private Access 策划案审阅意见</title>
+  <style>
+    :root {
+      --c-black: #0a0a0a;
+      --c-ink: #1a1a1a;
+      --c-graphite: #3a3a3a;
+      --c-cool-gray: #6b6560;
+      --c-warm-gray: #9a948e;
+      --c-rule: #d4d0cb;
+      --c-rule-light: #e8e4df;
+      --c-bone: #f5f0eb;
+      --c-white: #faf9f7;
+      --c-olive: #4a5548;
+      --c-gold: #8b7355;
+      --font-display: Georgia, 'Noto Serif SC', 'Songti SC', serif;
+      --font-body: -apple-system, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font-body);
+      color: var(--c-ink);
+      background: var(--c-white);
+      line-height: 1.8;
+      font-size: 0.9375rem;
+    }
+
+    /* --- Cover Page --- */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 6rem 4rem;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+    }
+    .cover__label {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--c-warm-gray);
+      margin-bottom: 3rem;
+    }
+    .cover__title {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--c-ink);
+      margin-bottom: 1.5rem;
+    }
+    .cover__subtitle {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--c-cool-gray);
+      letter-spacing: 0.05em;
+      margin-bottom: 4rem;
+    }
+    .cover__meta {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      color: var(--c-warm-gray);
+      line-height: 2;
+      text-transform: uppercase;
+    }
+    .cover__line {
+      position: absolute;
+      background: var(--c-ink);
+      opacity: 0.04;
+    }
+
+    /* --- Content Pages --- */
+    .page {
+      padding: 3rem 4rem;
+      page-break-after: always;
+      break-after: page;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Section headers */
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-warm-gray);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--c-ink);
+      margin-bottom: 0.5rem;
+    }
+    .section-title-en {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-warm-gray);
+      margin-bottom: 2rem;
+    }
+
+    /* Body text */
+    p {
+      margin-bottom: 1rem;
+      color: var(--c-cool-gray);
+      line-height: 1.85;
+    }
+    p strong {
+      color: var(--c-ink);
+      font-weight: 500;
+    }
+
+    /* Highlight / Key statement */
+    .key-statement {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--c-ink);
+      line-height: 1.7;
+      margin: 2rem 0;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--c-graphite);
+    }
+
+    /* Review item */
+    .review-item {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--c-rule-light);
+    }
+    .review-item:last-child {
+      border-bottom: none;
+    }
+    .review-item__page {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-warm-gray);
+      margin-bottom: 0.25rem;
+    }
+    .review-item__title {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--c-ink);
+      margin-bottom: 0.5rem;
+    }
+    .review-item__body {
+      font-size: 0.875rem;
+      color: var(--c-cool-gray);
+      line-height: 1.85;
+    }
+    .review-item__body em {
+      color: var(--c-ink);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* Verdict badge */
+    .verdict {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border: 1px solid;
+      margin-bottom: 0.75rem;
+    }
+    .verdict--cut {
+      border-color: #8a4a4a;
+      color: #8a4a4a;
+    }
+    .verdict--keep {
+      border-color: var(--c-olive);
+      color: var(--c-olive);
+    }
+    .verdict--rewrite {
+      border-color: var(--c-gold);
+      color: var(--c-gold);
+    }
+    .verdict--merge {
+      border-color: var(--c-cool-gray);
+      color: var(--c-cool-gray);
+    }
+
+    /* Restructure table */
+    .restructure {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+    }
+    .restructure th {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-warm-gray);
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 2px solid var(--c-rule);
+      font-weight: 400;
+    }
+    .restructure td {
+      font-size: 0.8125rem;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--c-rule-light);
+      vertical-align: top;
+      color: var(--c-cool-gray);
+    }
+    .restructure td:first-child {
+      font-family: var(--font-mono);
+      color: var(--c-ink);
+      font-weight: 500;
+      width: 60px;
+    }
+    .restructure td:nth-child(2) {
+      color: var(--c-ink);
+      font-weight: 500;
+    }
+
+    /* Closing */
+    .closing {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem;
+      page-break-after: always;
+      break-after: page;
+    }
+    .closing__statement {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--c-ink);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    .closing__attribution {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-warm-gray);
+    }
+
+    /* Rule */
+    hr {
+      border: none;
+      border-top: 1px solid var(--c-rule);
+      margin: 2rem 0;
+    }
+    hr.thick {
+      border-top-width: 3px;
+      border-top-color: var(--c-graphite);
+    }
+
+    /* Print */
+    @media print {
+      body { background: white !important; }
+      .cover, .page, .closing {
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .cover__line { display: none; }
+      * { box-shadow: none !important; text-shadow: none !important; }
+      @page { size: A4; margin: 18mm 16mm; }
+      .cover { padding: 2rem 0; min-height: auto; }
+      .page { padding: 2rem 0; }
+      .closing { padding: 2rem 0; min-height: auto; }
+      .cover__title { font-size: 24pt !important; }
+      .section-title { font-size: 14pt !important; }
+      .key-statement { font-size: 11pt !important; }
+    }
+
+    @media (max-width: 600px) {
+      .cover { padding: 3rem 1.5rem; }
+      .cover__title { font-size: 2.25rem; }
+      .page { padding: 2rem 1.5rem; }
+      .closing { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== Cover ====== -->
+<div class="cover">
+  <div class="cover__line" style="top:10%;left:5%;width:1px;height:80%"></div>
+  <div class="cover__line" style="top:15%;right:10%;width:1px;height:70%"></div>
+  <div class="cover__line" style="top:25%;left:3%;width:94%;height:1px"></div>
+  <div class="cover__line" style="top:65%;left:6%;width:88%;height:1px"></div>
+  <div class="cover__label">Product Review</div>
+  <div class="cover__title">Jobs Review</div>
+  <div class="cover__subtitle">Season 01 Private Access 策划案审阅意见</div>
+  <div class="cover__meta">
+    Document: Season 01 Private Access Strategy Deck<br>
+    Reviewer: Steve Jobs Perspective<br>
+    Date: 2026.06.10<br>
+    Status: Major Revision Required
+  </div>
+</div>
+
+<!-- ====== Core Judgment ====== -->
+<div class="page">
+  <div class="section-num">01 / Core Judgment</div>
+  <div class="section-title">一句话判断</div>
+  <div class="section-title-en">One-Sentence Verdict</div>
+
+  <div class="key-statement">18 页太多了。你们在用页数证明思考量，但好策略不需要页数来证明自己。</div>
+
+  <p>这份策划案 80% 在讲"怎么卖"——邀请码、会员等级、奖励机制、社群分层、渠道策略、合规风控。只有 1 页（第 12 页）在讲"卖什么"。</p>
+
+  <p><strong>你们搞反了。</strong></p>
+
+  <p>消费者不知道自己想要什么，直到你展示给他们看。用户不会因为你的邀请码机制而购买，他们购买是因为那件 T 恤让他们觉得"这就是我"。Private Access 的吸引力不是"我被邀请了"的虚荣，是"那个产品只有通过邀请才能得到"的渴望。</p>
+
+  <div class="key-statement">产品才是通行证，机制只是门框。</div>
+</div>
+
+<!-- ====== Page-by-Page Review ====== -->
+<div class="page">
+  <div class="section-num">02 / Page-by-Page Review</div>
+  <div class="section-title">逐页诊断</div>
+  <div class="section-title-en">Page-by-Page Diagnosis</div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 01 — 封面</div>
+    <div class="verdict verdict--rewrite">REWRITE</div>
+    <div class="review-item__body">核心句"不是用邀请码卖便宜"是对的。但这句话暴露了你们的焦虑——你们在跟裂变做切割，而不是在为产品做宣言。封面应该是<em>"这件 T 恤为什么值得一个通行证"</em>，而不是"我们不是那种人"。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 02 — 战略判断</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">4 张卡片，4 个目标。砍到 1 个。第一季只有一个目标：<em>让穿上它的人不想脱下来。</em>其他 3 个都是这个目标的自然结果。你们把结果当目标列了。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 03 — 定位</div>
+    <div class="verdict verdict--rewrite">REWRITE</div>
+    <div class="review-item__body">Private Access 的定位是对的。但"不是促销，是筛选机制"这句话是在解释自己。好的定位不需要解释。iPod 不是"不是 CD 播放器，是口袋里的 1000 首歌"。Private Access 应该是——<em>"有些衣服，只给对的人穿。"</em>一句话，不需要四张卡片来论证。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 04 — 目标用户</div>
+    <div class="verdict verdict--rewrite">REWRITE</div>
+    <div class="review-item__body">3 张用户画像卡，每张都有"痛点"和"机会"。但你们描述的是市场，不是人。我不做市场调研驱动产品。你们应该描述一个人——一个具体的人——他早上 7 点出门，晚上 9 点回家，中间经历了什么，他的衣服经历了什么。<em>从场景出发，不是从人口统计出发。</em></div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 05 — 渠道</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">三栏渠道策略，每栏"目的/动作/结果"。这是运营文档，不是战略。战略应该是：<em>小程序是唯一入口。句号。</em>不需要解释私域和公域怎么协同。协同是执行层面的事，不是战略层面的事。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 06 — 小程序架构</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">9 个模块。<em>砍到 4 个。</em>Brand Home、Product、My Pass、Member Pass。其他 5 个（Size Profile、Trial Feedback、Wardrobe Credit、Next Drop Access、Product Passport）都是 My Pass 的子功能，不需要独立模块。你们在用功能列表证明系统完整性，但完整性不是好体验，简洁才是。</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="section-num">02 / Page-by-Page Review (cont.)</div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 07 — 首页架构</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">手机 wireframe 这个思路对了。但首页从上到下 6 个模块太多了。<em>首页只需要 3 样东西：一张图、一句话、一个入口。</em>Season 01 主视觉 + "Same Fit. Different Scene." + Private Access 入口。其他都是噪音。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 08 — 社群分层</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">三层金字塔，每层"对象/作用/内容/运营重点"。这是社群运营 SOP，不是品牌战略。合伙人不需要知道 Fitting Room 里发什么内容。他们需要知道的是：<em>第一季只跟 30-80 个人深度对话。</em>一句话。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 09 — 邀请码机制</div>
+    <div class="verdict verdict--rewrite">REWRITE</div>
+    <div class="review-item__body">流程图 6 步，可以。但核心问题：你们在用一整页解释"不叫裂变"。如果需要一整页来解释你不是什么，说明你的定义还不够锋利。<em>Member Pass 就是 Member Pass。不需要解释它不是什么。</em></div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 10 — 会员等级</div>
+    <div class="verdict verdict--rewrite">REWRITE</div>
+    <div class="review-item__body">3 个等级，3/5/10 个邀请码。数字对了，但呈现方式错了。你们在用"配额"思维——"每人发几个码"。应该用"信任"思维——<em>Seed Member 证明了自己 1 次，获得 3 次信任投票。Core Member 证明了自己 3 次，获得 5 次。Founding Member 是共创者，拥有 10 次。</em>不是配额，是信任的量化。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 11 — 奖励机制</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">这页最需要砍。6 个奖励图标 + 3 档金额表 + 4 条补充规则。<em>第一季只需要一个奖励：Wardrobe Credit。</em>其他 5 个（改裤长、优先权、限定内标、会员编号、Next Drop）不是奖励，是会员权益，应该放在 My Pass 里，不应该放在"奖励机制"页。奖励页只需要一张表，3 行，2 列。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 12 — 产品</div>
+    <div class="verdict verdict--keep">EXPAND</div>
+    <div class="review-item__body">终于到产品了。但只有 1 页，而机制占了 10 页。<em>这个比例应该反过来。</em>3 个核心单品，每个需要讲清楚：它解决了什么问题？为什么现有产品没有解决？穿上它和没穿它有什么区别？产品页应该是最厚的部分，不是最薄的。</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="section-num">02 / Page-by-Page Review (cont.)</div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 13 — 增长闭环</div>
+    <div class="verdict verdict--rewrite">REWRITE</div>
+    <div class="review-item__body">12 步闭环。<em>12 步。</em>如果增长闭环需要 12 步才能走完，说明闭环还不够简单。iPod + iTunes 是 2 步：买歌、听歌。iPhone + App Store 是 2 步：下载、用。你们的闭环应该是：<em>穿上 → 信任 → 传递。</em>3 步。其他 9 步是运营细节，不是闭环。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 14 — 执行计划</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">4 阶段 × 4 条动作 = 16 条。砍到每阶段 2 条。Day 1-15：做产品，做小程序。Day 16-30：找 30 个人穿上。Day 31-60：让他们说话。Day 61-90：听他们说什么，然后做第二季。<em>4 阶段 × 2 条 = 8 条。</em>执行计划不是待办清单，是决策框架。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 15 — KPI</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">12 个指标。<em>砍到 3 个。</em>退换货率（产品行不行）、推荐转化率（用户愿不愿意帮你找对人）、复购率（他们还想不想穿）。其他 9 个是运营指标，不是战略指标。合伙人看 3 个数字就够了。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 16 — 合规</div>
+    <div class="verdict verdict--keep">KEEP — BUT MOVE</div>
+    <div class="review-item__body">Do/Don't 对照。这页保留，但移到最后。合规是底线，不是战略。放在第 16 页暗示它和产品一样重要——它不是。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 17 — 决策事项</div>
+    <div class="verdict verdict--cut">CUT</div>
+    <div class="review-item__body">10 个问题。<em>砍到 5 个。</em>真正需要合伙人拍板的只有：要不要做 Private Access？小程序是不是唯一入口？第一批多少人？先做几个产品？要不要 Founding Room？其他 5 个是执行决策，不是战略决策。</div>
+  </div>
+
+  <div class="review-item">
+    <div class="review-item__page">Page 18 — 结尾</div>
+    <div class="verdict verdict--keep">KEEP</div>
+    <div class="review-item__body">"Build the First Circle." 这句话对了。但前面的 17 页稀释了它的力量。</div>
+  </div>
+</div>
+
+<!-- ====== Restructure Proposal ====== -->
+<div class="page">
+  <div class="section-num">03 / Restructure</div>
+  <div class="section-title">结构建议：18 页 → 10 页</div>
+  <div class="section-title-en">18 Pages → 10 Pages</div>
+
+  <table class="restructure">
+    <thead>
+      <tr>
+        <th>New</th>
+        <th>Content</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td>封面</td>
+        <td>原 01</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td>一句话战略</td>
+        <td>合并 02 + 03</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td>一个人</td>
+        <td>重写 04</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td>产品</td>
+        <td>扩展 12（至少 3 页的量）</td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td>Private Access</td>
+        <td>合并 09 + 10</td>
+      </tr>
+      <tr>
+        <td>06</td>
+        <td>小程序 = 4 个模块</td>
+        <td>精简 06 + 07</td>
+      </tr>
+      <tr>
+        <td>07</td>
+        <td>穿上 → 信任 → 传递</td>
+        <td>重写 13</td>
+      </tr>
+      <tr>
+        <td>08</td>
+        <td>90 天 / 8 件事</td>
+        <td>精简 14</td>
+      </tr>
+      <tr>
+        <td>09</td>
+        <td>3 个数字</td>
+        <td>精简 15</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>结尾 + 5 个决策 + 合规底线</td>
+        <td>合并 16 + 17 + 18</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="thick">
+
+  <div class="key-statement">10 页。每一页都能用一句话概括。如果一页需要两句话，拆成两页或砍掉一半。</div>
+</div>
+
+<!-- ====== Closing ====== -->
+<div class="closing">
+  <div class="section-num">04 / Final Word</div>
+  <div class="closing__statement">你们的核心洞察是对的——"不是用邀请码卖便宜，而是用邀请码建立第一批真正理解品牌的穿着者"。</div>
+  <div class="closing__statement">这句话值 18 页里的所有内容。</div>
+  <div class="closing__statement">但 18 页稀释了它。<strong>专注就是对 1000 个好主意说不。</strong>你们说了太多"也重要"。</div>
+  <hr class="thick">
+  <div class="closing__statement">第一季只有一件事重要：<em>让穿上它的人不想脱下来。</em></div>
+  <div class="closing__statement">其他一切都是这件事的注脚。</div>
+  <div style="margin-top:3rem;">
+    <div class="closing__attribution">— Steve Jobs Perspective · Based on public statements and product decisions · Not actual personal views —</div>
+  </div>
+</div>
+
+</body>
+</html>
